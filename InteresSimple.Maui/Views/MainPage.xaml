@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:InteresSimple.Maui.ViewModels"
              x:Class="InteresSimple.Maui.Views.MainPage"
              Title="Interés Simple">
+
+    <ContentPage.BindingContext>
+        <viewmodels:MainViewModel/>
+    </ContentPage.BindingContext>
+
     <Grid
         RowDefinitions="Auto,Auto,Auto"
         ColumnDefinitions="*"
@@ -10,104 +16,115 @@
         RowSpacing="16">
 
         <Border
-             Grid.Row="0"
-             Grid.Column="0">
+            Grid.Row="0"
+            Grid.Column="0">
 
             <Grid
-         RowDefinitions="*,*,*,*"
-         ColumnDefinitions="Auto,*,Auto"
-         Padding="16"
-         RowSpacing="8"
-         ColumnSpacing="8">
+                RowDefinitions="Auto,Auto,Auto"
+                ColumnDefinitions="Auto,*"
+                Padding="16"
+                RowSpacing="8"
+                ColumnSpacing="8">
 
                 <Label
-             Grid.Row="0"
-             Grid.Column="0"
-             Text="Monto inicial:"
-             HorizontalOptions="End"
-             VerticalOptions="Center"/>
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Text="Monto inicial:"
+                    HorizontalOptions="End"
+                    VerticalOptions="Center"/>
 
                 <Entry
-             Grid.Row="0"
-             Grid.Column="1"
-             Background="WhiteSmoke"/>
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Background="WhiteSmoke"
+                    Text="{Binding Path=CapitalInicial}"/>
 
                 <Label
-             Grid.Row="1"
-             Grid.Column="0"
-             Text="Tasa de interés (%)"
-             HorizontalOptions="End"
-             VerticalOptions="Center"/>
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Text="Tasa de interés (%)"
+                    HorizontalOptions="End"
+                    VerticalOptions="Center"/>
 
                 <Entry
-             Grid.Row="1"
-             Grid.Column="1"
-             Background="WhiteSmoke"
-             Text=""/>
-
-                <HorizontalStackLayout
-             Grid.Row="2"
-             Grid.Column="0"
-             Grid.ColumnSpan="2"
-             HorizontalOptions="Center"
-             Spacing="16">
-
-                </HorizontalStackLayout>
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Background="WhiteSmoke"
+                    Text="{Binding Path=TasaInteres}"/>
 
                 <Label
-             Grid.Row="3"
-             Grid.Column="0"
-             Text="Duración en años:"
-             HorizontalOptions="End"
-             VerticalOptions="Center"/>
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    Text="Duración en años:"
+                    HorizontalOptions="End"
+                    VerticalOptions="Center"/>
+
                 <Entry
-             Grid.Row="3"
-             Grid.Column="1"
-             BackgroundColor="WhiteSmoke"/>
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    BackgroundColor="WhiteSmoke"
+                    Text="{Binding Path=Periodos}"/>
 
             </Grid>
 
         </Border>
 
         <HorizontalStackLayout
-                Grid.Row="1"
-                Grid.Column="0"
-                HorizontalOptions="Center"
-                Spacing="24">
+            Grid.Row="1"
+            Grid.Column="0"
+            HorizontalOptions="Center"
+            Spacing="24">
 
             <Button
-        Text="Calcular"/>
+                Text="Calcular"
+                Command="{Binding Path=CalcularCommand}"/>
+
             <Button
-        Text="Limpiar"/>
+                Text="Limpiar"
+                Command="{Binding Path=LimpiarCommand}"/>
 
         </HorizontalStackLayout>
 
         <Border
-             Grid.Row="2"
-             Grid.Column="0">
+            Grid.Row="2"
+            Grid.Column="0">
 
             <Grid
-                 RowDefinitions="*,*,*,*,*,*"
-                 ColumnDefinitions="*,Auto"
-                 Padding="16"
-                 RowSpacing="8"
-                 ColumnSpacing="4">
-                
-             <Label
+                RowDefinitions="Auto,Auto,Auto,Auto"
+                ColumnDefinitions="*"
+                Padding="16"
+                RowSpacing="4">
+
+                <Label
                     Grid.Row="0"
                     Grid.Column="0"
                     Text="Importe del interés anual:"/>
-              
-             <Label
+
+                <Label
                     Grid.Row="1"
                     Grid.Column="0"
-                    Text="Importe del prestamo al final del periodo:"/>
+                    FontAttributes="Bold"
+                    FontSize="20"
+                    HorizontalTextAlignment="Center"
+                    Text="{Binding Path=InteresGenerado}"/>
 
+                <Label
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    Margin="0,8,0,0"
+                    Text="Importe del préstamo al final del período:"/>
+
+                <Label
+                    Grid.Row="3"
+                    Grid.Column="0"
+                    FontAttributes="Bold"
+                    FontSize="20"
+                    HorizontalTextAlignment="Center"
+                    Text="{Binding Path=ImporteTotalPagado}"/>
 
             </Grid>
-         
-        </Border>
-     </Grid>
 
+        </Border>
+    </Grid>
 
 </ContentPage>
